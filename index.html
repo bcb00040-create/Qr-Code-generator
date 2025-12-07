@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>QR Code Generator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>QR Code Generator</h1>
+
+    <form id="qr-form" class="form" action="#" novalidate>
+      <label for="url">Enter a URL</label>
+      <input id="url" name="url" type="url" placeholder="https://example.com" required />
+
+      <div class="controls">
+        <label for="size">Size</label>
+        <select id="size" name="size">
+          <option value="180">180 × 180</option>
+          <option value="256" selected>256 × 256</option>
+          <option value="400">400 × 400</option>
+        </select>
+
+        <label for="ec">Error correction</label>
+        <select id="ec" name="ec">
+          <option value="L">L (Low)</option>
+          <option value="M" selected>M (Medium)</option>
+          <option value="Q">Q (Quartile)</option>
+          <option value="H">H (High)</option>
+        </select>
+      </div>
+
+      <div class="buttons">
+        <button id="generate" type="submit">Generate</button>
+        <button id="clear" type="button" class="secondary">Clear</button>
+      </div>
+
+      <p id="message" class="message" aria-live="polite"></p>
+    </form>
+
+    <section class="preview">
+      <h2>Preview</h2>
+      <div id="output" class="output">
+        <!-- QR image will appear here -->
+        <img id="qrcode-img" alt="QR code preview" />
+      </div>
+
+      <div class="download-row">
+        <a id="download-link" class="download" href="#" download="qrcode.png" hidden>Download PNG</a>
+        <button id="copy-link" class="secondary" hidden>Copy image URL</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Quick local QR code generator — no server required.
+    </footer>
+  </main>
+
+  <!-- QR code generation library (browser build) -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
